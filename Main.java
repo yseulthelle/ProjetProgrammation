@@ -8,7 +8,7 @@ public class Main {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		System.out.println("Entrez le nombre de personnes dans le groupe (1 à 26) : ");
-		int n = ErreurSaisie.lireEntier(sc, 1, 26);
+		int n = VerificationSaisie.lireEntier(sc, 1, 26);
 
 		Groupe groupe = new Groupe(n);
 		Menu menu = new Menu(groupe);

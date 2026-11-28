@@ -25,17 +25,14 @@ public class Groupe {
 	}
 
 	//Recherche une personne à partir de son nom
-	public Personne recherchePersonne(String nom) {
-		//on parcourt le groupe pour trouver la personne recherchée
+	public Personne recherchePersonne(String nom) throws ErreurSaisie {
 		for(Personne p : personnes) {
 			if(p.getNom().equals(nom)) {
 				return p;
 			}
 		}
-		//Si aucune personne ne correspond au nom, on retourne null
-		Personne g=null; 
-		System.out.println("La personne nommée "+nom+" n'a pas été trouvée.");
-		return g;
+		
+		throw new ErreurSaisie("La personne " + nom + " n'a pas été trouvée");
 	}
 
 	//Retourne la personne située à l'indice a
@@ -46,7 +43,6 @@ public class Groupe {
 	//Calcule le nombre de personnes jalouses
 	public int nombreJalouses() {
 		int nb=0;
-		//Chaque personne jalouse est comptée une seule fois
 		for(Personne p : personnes) {
 			if(p.estJalouse()) {
 				nb++;
@@ -70,7 +66,6 @@ public class Groupe {
 	//Retourne les noms des personnes sans préférences renseignées
 	public String personnesSansPreferences() {
 		String res = "";
-		//on rassemble les noms des personnes dont les préférences sont absentes
 		for (Personne p : personnes) {
 			if (!p.aDesPreferences()) {
 				res += p.getNom() + " ";

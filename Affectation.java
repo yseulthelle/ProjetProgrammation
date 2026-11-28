@@ -37,7 +37,7 @@ public class Affectation {
 	}
 
 	//Echange les chambres de deux personnes
-	public void echangerChambre(Scanner sc) {
+	public void echangerChambre(Scanner sc) throws ErreurSaisie {
 		Personne a,b;
 		String nom;
 		// Saisie et recherche de deux personnes
@@ -49,9 +49,7 @@ public class Affectation {
 		b=groupe.recherchePersonne(nom);
 
 		//On annule l'échange si les personnes ne sont pas valides
-		if(!ErreurSaisie.verifierPersonnes(a,b)) {
-			return;
-		}
+		VerificationSaisie.verifierPersonnes(a,b);
 
 		//On conserve temporairement la chambre de a pour effectuer l'échange
 		int tmp = a.getChambre();
@@ -60,15 +58,12 @@ public class Affectation {
 	}
 
 	//Permet de saisir les préférences d'une personne
-	public void saisirPreferences(Scanner sc) {
+	public void saisirPreferences(Scanner sc) throws ErreurSaisie {
 		System.out.println("Entrez le nom suivi des préférences : ");
 		String[] mots = sc.nextLine().trim().split("\\s+"); //on sépare le nom et les numéros de chambres saisies
 		Personne p = groupe.recherchePersonne(mots[0]);
-		if (p==null){
-			return;
-		}
-		//on vérifie la validité des préférences saisies
-		int[] ordre = ErreurSaisie.verifierPreferences(mots, groupe.getTaille());
+		
+		int[] ordre = VerificationSaisie.verifierPreferences(mots, groupe.getTaille());
 		//On enregistre les préférences seulement si elles sont valides
 		if (ordre!=null){
 			p.setPreferences(ordre);

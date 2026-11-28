@@ -31,8 +31,7 @@ public class Personne {
 
 	//Ajoute une personne à la liste des ennemis
 	public void ajouterEnnemi(Personne p) {
-		//on évite les relations avec soi-même et les doublons
-		if(p!=this && !ennemis.contains(p)) {
+		if(p!=this && !ennemis.contains(p)) { //on évite les relations avec soi-même et les doublons
 			ennemis.add(p);
 		}
 	}
@@ -64,12 +63,11 @@ public class Personne {
 
 	//Vérifie si les préférences ont été renseignées
 	public boolean aDesPreferences() {
-		return preferences[0] != 0; //le tableau est initié à 0 qui ne correspond à aucune chambre
+		return preferences[0] != 0;
 	}
 
 	//Retourne le rang d'une chambre dans les préférences
 	public int rangChambre(int chambre) {
-		//On recherche la position de la chambre dans le tableau
 		for(int i=0;i<preferences.length;i++) {
 			if(preferences[i]==chambre) {
 				return i;
@@ -82,13 +80,11 @@ public class Personne {
 	public boolean estJalouse() {
 		//On parcourt toutes les personnes qu'elle n'apprécie pas
 		for(Personne p : ennemis) {
-			//Un rang inférieur correspond à une chambre davantage appréciée
-			//La personne est jalouse si elle préfère la chambre d'un ennemi à la sienne
 			if(rangChambre(p.getChambre())<rangChambre(chambre)) {
-				return true; //un seul ennemi suffit pour être jaloux
+				return true;
 			}
 		}
-		return false; //si aucun ennemi ne possède une chambre qu'elle préfère à la sienne
+		return false;
 	}
 	
 }
